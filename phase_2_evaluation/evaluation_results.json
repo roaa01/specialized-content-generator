@@ -1,0 +1,329 @@
+{
+  "metadata": {
+    "references_used": 5,
+    "metrics": [
+      "BLEU-1",
+      "ROUGE-L"
+    ],
+    "cot_extraction": "FINAL ANSWER section extracted before scoring"
+  },
+  "group_averages": {
+    "zero_shot": {
+      "bleu1": 0.7307,
+      "rouge_l": 0.3305,
+      "n": 10
+    },
+    "few_shot": {
+      "bleu1": 0.7254,
+      "rouge_l": 0.3224,
+      "n": 10
+    },
+    "chain_of_thought": {
+      "bleu1": 0.476,
+      "rouge_l": 0.2605,
+      "n": 10
+    },
+    "cot_low_temp": {
+      "bleu1": 0.3564,
+      "rouge_l": 0.2567,
+      "n": 5
+    },
+    "cot_high_temp": {
+      "bleu1": 0.4214,
+      "rouge_l": 0.2445,
+      "n": 5
+    }
+  },
+  "per_response_scores": {
+    "zero_shot": [
+      {
+        "id": "zs_1",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a mechanism that allows each token in a sequence to compute a weighted representation of all other tokens in the same sequence, capturing contextual dependencies regardless of position.\n\n2. Mechanism: (a) Input embeddings are projected into queries (Q), keys (K), and values (V) via learned weight matrices W_Q, W_K, W_V. (b) Attention scores are computed as the dot product of each query with all keys, scaled by 1/sqrt(d_k) to prevent gradient saturation. (c) Scores are passed through softmax to obtain attention weights summing to one. (d) The output for each position is the weighted sum of all value vectors.\n\n3. Limitation: Standard self-attention has O(n^2) time and memory complexity with respect to sequence length n, making it computationally prohibitive for very long documents.\n\n4. Application: Self-attention is critical in neural machine translation, where the decoder must selectively focus on different source words when generating each target token, regardless of their distance in the input.",
+        "bleu1": 0.8364,
+        "rouge_l": 0.5316
+      },
+      {
+        "id": "zs_2",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention enables each position in a sequence to attend to all other positions within the same sequence, producing contextually enriched representations that capture long-range dependencies.\n\n2. Mechanism: (a) Three linear projections transform input vectors into Q, K, and V matrices. (b) The raw attention logits are computed as QK^T / sqrt(d_k), where d_k is the key dimensionality. (c) Softmax normalizes these logits into a probability distribution of attention weights. (d) Each output token representation is the weighted sum of V vectors using these weights.\n\n3. Limitation: The quadratic scaling of the attention matrix with sequence length imposes severe memory constraints, restricting practical context windows to a few thousand tokens without approximation methods.\n\n4. Application: In document summarization models such as BART, self-attention allows the encoder to integrate information from the entire source document before the decoder generates each summary token.",
+        "bleu1": 0.7515,
+        "rouge_l": 0.3358
+      },
+      {
+        "id": "zs_3",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a sequence modeling operation in which each token computes a context vector by attending to all tokens in the same sequence, weighting their contributions by learned compatibility scores.\n\n2. Mechanism: (a) Input embeddings are multiplied by weight matrices to produce Q, K, and V. (b) Compatibility between each query and all keys is measured via scaled dot products: scores = QK^T / sqrt(d_k). (c) Softmax converts scores into attention weights. (d) The weighted sum of value vectors produces the output representation for each token.\n\n3. Limitation: Memory and compute requirements scale quadratically with sequence length, making standard self-attention impractical for inputs exceeding a few thousand tokens on typical hardware.\n\n4. Application: Self-attention underpins code completion models like GitHub Copilot, where the model must reference variable definitions and function signatures that may appear hundreds of lines earlier in the codebase.",
+        "bleu1": 0.7314,
+        "rouge_l": 0.33
+      },
+      {
+        "id": "zs_4",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a mechanism in which every element of a sequence directly attends to every other element in the same sequence, computing a dynamic weighted combination that reflects contextual relevance.\n\n2. Mechanism: (a) Query (Q), key (K), and value (V) tensors are derived by applying separate learned linear transformations to the input. (b) Attention logits are the scaled dot product QK^T / sqrt(d_k). (c) Applying softmax yields attention weights \u2014 a probability distribution for each query position. (d) The output is the matrix product of attention weights and V, producing context-aware embeddings.\n\n3. Limitation: The O(n^2) complexity with respect to sequence length n is the central bottleneck: both the attention matrix computation and memory storage grow quadratically, creating practical limits on context window size.\n\n4. Application: In question answering systems, self-attention allows the model to link a pronoun in the question to its antecedent in a long passage, enabling accurate extraction of the correct answer span.",
+        "bleu1": 0.7423,
+        "rouge_l": 0.2821
+      },
+      {
+        "id": "zs_5",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention allows each token in a sequence to attend to every other token, producing representations that encode the full context of the sequence at each position.\n\n2. Mechanism: Input vectors are projected into queries Q, keys K, and values V. Attention scores are QK^T divided by sqrt(d_k) to keep gradients stable. Softmax transforms scores into normalized weights. The output at each position is a weighted combination of all value vectors, proportional to query-key similarity.\n\n3. Limitation: Self-attention's O(n^2) memory and compute complexity limits its applicability to long sequences; processing a document of 10,000 tokens requires 100 times the attention matrix space of a 1,000-token input.\n\n4. Application: Self-attention is essential in protein structure prediction models such as AlphaFold 2, where the model must capture pairwise residue interactions across entire protein sequences to accurately predict three-dimensional structure.",
+        "bleu1": 0.702,
+        "rouge_l": 0.3513
+      },
+      {
+        "id": "zs_6",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is the sub-layer in each transformer block that allows every token to gather information from all other tokens in its sequence, producing representations that are sensitive to global context.\n\n2. Mechanism: (a) Learned projections produce Q, K, V matrices from the input embeddings. (b) Scaled dot products between Q and K^T yield raw attention scores. (c) Dividing by sqrt(d_k) prevents softmax saturation for large embedding dimensions. (d) Softmax produces attention weights; the output is the sum of V weighted by these values.\n\n3. Limitation: Computational and memory complexity scale quadratically with sequence length, making the standard mechanism impractical for inputs beyond a few thousand tokens.\n\n4. Application: In dialogue systems, self-attention enables the model to track topic shifts and resolve coreferences across multi-turn conversations, producing coherent and contextually appropriate responses.",
+        "bleu1": 0.7266,
+        "rouge_l": 0.2772
+      },
+      {
+        "id": "zs_7",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention computes, for each token in a sequence, a representation that aggregates information from all tokens via learned, content-dependent weights, enabling the model to capture dependencies of arbitrary range.\n\n2. Mechanism: Input embeddings are linearly projected into queries, keys, and values. For each query position, dot products with all key vectors measure semantic compatibility, scaled by 1/sqrt(d_k). Softmax normalizes these scores into weights. The output is the weighted sum of value vectors.\n\n3. Limitation: The pairwise attention matrix requires O(n^2) memory, severely constraining the maximum context length that can be processed simultaneously on GPU hardware.\n\n4. Application: Self-attention is foundational in large language models like GPT-4, enabling the generation of long, coherent documents where each new token is conditioned on all preceding context.",
+        "bleu1": 0.7537,
+        "rouge_l": 0.3146
+      },
+      {
+        "id": "zs_8",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a mechanism by which each token in a sequence dynamically attends to all other tokens in the same sequence, computing context-sensitive representations through learned, position-agnostic weighting.\n\n2. Mechanism: Three weight matrices project inputs into Q, K, and V spaces. The scaled dot product attention formula Attention(Q,K,V) = softmax(QK^T / sqrt(d_k))V computes, for each query, a probability distribution over all key positions. The output is the expectation of V under this distribution.\n\n3. Limitation: Both memory and FLOP counts scale as O(n^2) with sequence length, creating a hard practical ceiling on context window size without architectural modifications.\n\n4. Application: Self-attention is critical in clinical NLP systems that process full medical records, where correctly interpreting a diagnosis in one section requires contextual information from symptoms described much earlier in the document.",
+        "bleu1": 0.6806,
+        "rouge_l": 0.2868
+      },
+      {
+        "id": "zs_9",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention allows a model to relate any two positions in a sequence directly, computing a weighted representation for each position based on its learned compatibility with all other positions.\n\n2. Mechanism: (a) Input vectors are multiplied by W_Q, W_K, W_V to produce Q, K, V. (b) Pairwise scores QK^T are scaled by 1/sqrt(d_k). (c) Row-wise softmax converts scores to attention weights. (d) Each output is a linear combination of all values, weighted by the corresponding attention distribution.\n\n3. Limitation: Standard attention is computationally O(n^2) in the sequence length, which becomes a bottleneck for long-document tasks; storing the full n\u00d7n attention matrix also imposes prohibitive memory costs.\n\n4. Application: Self-attention enables cross-lingual transfer in multilingual transformers like mBERT, where the model must align semantically equivalent tokens across typologically different languages with varying word orders.",
+        "bleu1": 0.6643,
+        "rouge_l": 0.2847
+      },
+      {
+        "id": "zs_10",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a parameterized function that maps each token in a sequence to a context vector computed as a weighted average of all token representations, where weights reflect learned pairwise relevance.\n\n2. Mechanism: Projection matrices W_Q, W_K, W_V transform inputs into queries, keys, and values. The attention weight matrix is softmax(QK^T / sqrt(d_k)). Dividing by sqrt(d_k) scales raw dot products into a range where softmax produces meaningful gradients. The output is the product of attention weights and V.\n\n3. Limitation: Self-attention scales quadratically in both time and memory with sequence length, making full attention over documents of tens of thousands of tokens impractical without sparse or linear approximations.\n\n4. Application: Self-attention is central to speech recognition transformers such as Wav2Vec 2.0, where the model attends over entire audio token sequences to resolve phonetic ambiguities that depend on long-range context.",
+        "bleu1": 0.7181,
+        "rouge_l": 0.311
+      }
+    ],
+    "few_shot": [
+      {
+        "id": "fs_1",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a mechanism that allows each token in a sequence to compute a context-aware representation by attending to all other tokens within the same sequence, weighted by learned compatibility scores.\n2. Mechanism: (a) Input embeddings are linearly projected into query (Q), key (K), and value (V) matrices using learned weight matrices. (b) Scaled dot products between Q and K^T produce attention logits, divided by sqrt(d_k) to stabilize gradients. (c) Softmax normalizes the logits into attention weights summing to one per query. (d) The output is the weighted sum of V, one context vector per input position.\n3. Limitation: The attention matrix scales quadratically with sequence length in both memory and compute, making standard self-attention prohibitively expensive for sequences beyond a few thousand tokens.\n4. Application: Self-attention is critical in neural machine translation, where the decoder must selectively attend to relevant source words at each generation step regardless of their position.",
+        "bleu1": 0.805,
+        "rouge_l": 0.4258
+      },
+      {
+        "id": "fs_2",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention enables every token in a sequence to aggregate information from all other tokens within the same sequence via dynamically computed, content-dependent weights.\n2. Mechanism: (a) Three separate linear layers project each input token into a query, a key, and a value vector. (b) Each query vector is dot-producted with all key vectors and divided by sqrt(d_k) to produce scaled attention scores. (c) Softmax converts these scores into a probability distribution of attention weights. (d) The output for each position is the weighted average of all value vectors using these attention weights.\n3. Limitation: Both the time and memory cost of self-attention are O(n^2) in sequence length n, placing hard practical limits on the length of input sequences that can be processed in a single pass.\n4. Application: Self-attention is indispensable in large language models for open-domain question answering, where the model must integrate evidence spread across hundreds of tokens to produce a well-grounded answer.",
+        "bleu1": 0.7066,
+        "rouge_l": 0.2975
+      },
+      {
+        "id": "fs_3",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a sequence modeling operation in which each position directly attends to every other position within the same input, producing representations that encode global contextual information.\n2. Mechanism: (a) Input vectors are multiplied by learned weight matrices W_Q, W_K, W_V to produce query, key, and value tensors. (b) Attention scores are computed as QK^T / sqrt(d_k), scaling down raw dot products to prevent vanishing gradients through softmax. (c) Applying row-wise softmax yields a stochastic attention weight matrix. (d) The final output is the product of this weight matrix and V.\n3. Limitation: Standard self-attention has quadratic time and memory complexity with respect to sequence length, becoming computationally intractable for very long inputs.\n4. Application: Self-attention is fundamental to document summarization systems like BART, where the encoder must holistically integrate information from across the entire source text.",
+        "bleu1": 0.7917,
+        "rouge_l": 0.3897
+      },
+      {
+        "id": "fs_4",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a mechanism through which each element of an input sequence attends to all other elements in the same sequence, computing a context-enriched representation based on pairwise content similarity.\n2. Mechanism: (a) Separate learned projection matrices W_Q, W_K, and W_V transform the input into Q, K, and V. (b) The dot product of Q and K^T, divided by the square root of the key dimension, yields scaled attention logits. (c) Softmax is applied row-wise to convert logits into normalized attention weights. (d) Each output token's representation is the weighted sum of all value vectors, with weights reflecting attention probabilities.\n3. Limitation: Memory and computation both scale as O(n^2) with sequence length, making the mechanism impractical for sequences much longer than a few thousand tokens without approximation.\n4. Application: Self-attention is essential in transformer-based code generation models, enabling the model to resolve references to variables and functions defined far earlier in the source file.",
+        "bleu1": 0.7636,
+        "rouge_l": 0.3758
+      },
+      {
+        "id": "fs_5",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a parameterized attention function applied within a single sequence, allowing each token to selectively aggregate contextual information from all other tokens via learned importance weights.\n2. Mechanism: (a) Input representations are projected into Q, K, V spaces via linear layers. (b) Raw attention scores are QK^T, scaled by 1/sqrt(d_k) to keep magnitudes controlled. (c) Softmax produces a probability distribution over all positions for each query. (d) The output is the expectation of V under this distribution \u2014 a context vector for each input token.\n3. Limitation: The O(n^2) attention matrix is the principal bottleneck; for a sequence of length 8,192, the matrix alone requires storing 67 million values per layer per head.\n4. Application: Self-attention drives cross-lingual models like XLM-RoBERTa, enabling the alignment of semantically equivalent tokens across languages with differing syntactic structures.",
+        "bleu1": 0.6307,
+        "rouge_l": 0.2336
+      },
+      {
+        "id": "fs_6",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention computes, for each token, a representation that is a learned weighted combination of all tokens in the same sequence, dynamically assigning importance based on content rather than position.\n2. Mechanism: (a) The input is multiplied by three weight matrices to produce queries Q, keys K, and values V. (b) Compatibility scores are computed as scaled dot products: score(i,j) = q_i \u00b7 k_j / sqrt(d_k). (c) Softmax over all positions yields attention weights. (d) The context vector for position i is the sum of all value vectors weighted by their attention scores.\n3. Limitation: Storage of the n\u00d7n attention weight matrix for a sequence of length n is O(n^2), making long-context processing memory-intensive.\n4. Application: In biomedical NLP, self-attention allows transformers to connect drug mentions with reported side effects scattered throughout clinical trial reports.",
+        "bleu1": 0.6923,
+        "rouge_l": 0.305
+      },
+      {
+        "id": "fs_7",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is the mechanism by which each token in a sequence attends to all tokens within the same sequence, producing representations that are sensitive to the full input context.\n2. Mechanism: (a) Input embeddings are projected into Q, K, and V using distinct weight matrices. (b) The scaled dot product QK^T / sqrt(d_k) measures token-pair compatibility. (c) Applying softmax normalizes these scores into attention weights. (d) Each output is the weighted sum of all value vectors, with the weights derived from the softmax distribution.\n3. Limitation: Self-attention requires O(n^2) memory and compute, creating practical limits on context length without engineering approximations like sparse or linear attention.\n4. Application: Self-attention is critical in speech-to-text models, where each output word must integrate acoustic context spanning hundreds of frames of audio input.",
+        "bleu1": 0.7429,
+        "rouge_l": 0.3209
+      },
+      {
+        "id": "fs_8",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is a function that maps each element of an input sequence to a context-aware output by computing a weighted sum of all elements' value representations, with weights determined by query-key compatibility.\n2. Mechanism: (a) Inputs are transformed into Q, K, V via three learned linear projections. (b) The attention score matrix is softmax(QK^T / sqrt(d_k)), where division by sqrt(d_k) prevents the dot products from pushing softmax into saturation regions. (c) Multiplying the attention weight matrix by V produces the output, where each row aggregates global context.\n3. Limitation: Standard self-attention is O(n^2) in both time and memory, which becomes prohibitive for tasks involving long documents or sequences.\n4. Application: Self-attention is used in protein language models to capture pairwise residue interactions across entire protein sequences, enabling accurate functional annotation.",
+        "bleu1": 0.7042,
+        "rouge_l": 0.2963
+      },
+      {
+        "id": "fs_9",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention is the mechanism through which every token in a sequence simultaneously attends to all other tokens, computing weighted context vectors that encode global sequential dependencies in a single parallel operation.\n2. Mechanism: (a) Query, key, and value vectors are obtained by multiplying input embeddings by distinct weight matrices. (b) Scaled dot products between all query-key pairs produce attention logits, scaled by 1/sqrt(d_k) for numerical stability. (c) Softmax converts these logits into attention weights. (d) The output is the weighted sum of value vectors, one per query position.\n3. Limitation: The memory footprint of the attention matrix grows as O(n^2), setting a practical ceiling on sequence length that can be processed in a single forward pass.\n4. Application: Self-attention allows dialogue state tracking models to maintain consistent representations of user intents across multi-turn conversations.",
+        "bleu1": 0.7083,
+        "rouge_l": 0.3072
+      },
+      {
+        "id": "fs_10",
+        "temperature": 0.7,
+        "text": "1. Definition: Self-attention enables all positions in an input sequence to attend to each other simultaneously, producing context-enriched representations that capture dependencies across the full sequence in O(1) network layers.\n2. Mechanism: (a) Three learned weight matrices project inputs into Q, K, and V tensors. (b) The raw attention scores QK^T are divided by sqrt(d_k) to keep magnitude consistent regardless of embedding size. (c) Softmax is applied to produce normalized attention weights. (d) The final output is the weighted sum of V, where weights are the softmax-normalized scores.\n3. Limitation: Self-attention requires memory proportional to n^2, where n is the sequence length, making it impractical for processing entire books or long genomic sequences without modification.\n4. Application: Self-attention is the core operation in transformer-based summarization, where each decoder step must consider the entire source document to select the most informative content.",
+        "bleu1": 0.7086,
+        "rouge_l": 0.2724
+      }
+    ],
+    "chain_of_thought": [
+      {
+        "id": "cot_1",
+        "temperature": 0.7,
+        "text": "Step 1 reasoning: Self-attention solves the problem of computing context-sensitive representations without sequential processing. The 'self' qualifier means the queries, keys, and values all originate from the same sequence, unlike cross-attention where they come from different sources.\n\nStep 2 reasoning: Q, K, V are obtained by multiplying the input by three separate weight matrices. The dot product Q\u00b7K^T measures how similar each query is to each key \u2014 high similarity means the query position should attend strongly to that key position. Dividing by sqrt(d_k) prevents the dot product magnitude from growing with dimension size, which would push softmax into regions of near-zero gradients. Softmax converts these raw scores into a probability distribution over all positions.\n\nStep 3 reasoning: The attention matrix is n\u00d7n for a sequence of length n, so both storage and computation scale as O(n^2). For a 10,000-token document, the matrix has 100 million entries per head per layer.\n\nStep 4 reasoning: Long-range dependency modeling is most valuable wherever information from distant positions must be combined \u2014 machine translation is the canonical case.\n\nFINAL ANSWER:\n1. Definition: Self-attention is a mechanism in which each token in a sequence attends to all other tokens in the same sequence, computing a context-sensitive output as a weighted sum of value representations, where weights reflect query-key similarity.\n2. Mechanism: (a) Input embeddings are projected into Q, K, V via learned matrices. (b) Scaled dot products QK^T / sqrt(d_k) compute compatibility scores. (c) Softmax converts scores to attention weights. (d) The output is the weighted sum of value vectors.\n3. Limitation: Both memory and computation scale as O(n^2) in sequence length, limiting practical context window sizes.\n4. Application: Self-attention is central to neural machine translation, where the decoder must align target words with relevant source words regardless of their position.",
+        "bleu1": 0.8047,
+        "rouge_l": 0.3525
+      },
+      {
+        "id": "cot_2",
+        "temperature": 0.7,
+        "text": "Step 1: The core problem self-attention addresses is representing each token in the context of its entire sequence. Unlike RNNs, it processes all positions in parallel. 'Self' means queries and keys come from the same input, enabling intra-sequence dependency modeling.\n\nStep 2: Starting from input X, we compute Q=XW_Q, K=XW_K, V=XW_V. The dot product q_i \u00b7 k_j measures compatibility between positions i and j. Without scaling, large d_k causes dot products to grow in magnitude, pushing softmax toward uniform (gradient-vanishing) distributions. Dividing by sqrt(d_k) corrects this. Softmax then turns scores into weights summing to one.\n\nStep 3: The attention matrix for length-n sequences has n^2 entries per head. This means both FLOP count and memory are O(n^2), which becomes the dominant bottleneck for inputs above ~4,096 tokens.\n\nStep 4: Anywhere long-range context matters \u2014 summarization, code generation, genomics \u2014 but the most canonical application is machine translation.\n\nFINAL ANSWER:\n1. Definition: Self-attention enables each token to compute a weighted representation of all other tokens within the same sequence, capturing contextual information without positional constraints.\n2. Mechanism: (a) Q, K, V are produced by separate linear projections of the input. (b) Scores = QK^T / sqrt(d_k) measure pairwise token compatibility. (c) Softmax normalizes scores into attention weights. (d) Output = weighted sum of V vectors.\n3. Limitation: O(n^2) complexity in both compute and memory, restricting context window sizes on standard hardware.\n4. Application: Machine translation, where correct target word selection requires attending to any source token regardless of distance.",
+        "bleu1": 0.5305,
+        "rouge_l": 0.3016
+      },
+      {
+        "id": "cot_3",
+        "temperature": 0.7,
+        "text": "Reasoning Step 1: Self-attention solves the problem of integrating global sequence context into each position's representation. The 'self' aspect distinguishes it from encoder-decoder attention: both source and destination are the same sequence.\n\nReasoning Step 2: The computation begins by projecting the input into three spaces. Q captures what information is being sought; K captures what information each token offers; V captures the actual content to be aggregated. The dot product q \u00b7 k quantifies how well a query's information need is met by a key. Scaling by 1/sqrt(d_k) is necessary because in high dimensions, dot products naturally grow large, causing softmax to produce near-one-hot distributions with near-zero gradients. Softmax turns scores into a valid probability distribution.\n\nReasoning Step 3: The n\u00d7n matrix needed to store all pairwise attention scores means O(n^2) memory, with corresponding O(n^2) FLOPs for computation. At n=16,384, this is approximately 268 million entries per head.\n\nReasoning Step 4: Long-range modeling is most valuable in document-level tasks: summarization, QA over long contexts, and genomic sequence modeling.\n\nFINAL ANSWER:\n1. Definition: Self-attention computes a context vector for each input token by attending to all tokens in the same sequence, with weights learned from pairwise token compatibility.\n2. Mechanism: (a) Input is projected into Q, K, V. (b) Scaled dot product QK^T/sqrt(d_k) produces attention logits. (c) Softmax yields attention weights. (d) Output is the weighted sum of V.\n3. Limitation: O(n^2) memory and compute complexity limits practical sequence length.\n4. Application: Document summarization, where holistic understanding of long inputs is required.",
+        "bleu1": 0.4807,
+        "rouge_l": 0.2791
+      },
+      {
+        "id": "cot_4",
+        "temperature": 0.7,
+        "text": "Step 1: Self-attention addresses the inability of earlier sequence models to relate distant tokens without propagating information through many intermediate steps. 'Self' indicates all three \u2014 queries, keys, values \u2014 derive from the same input tensor.\n\nStep 2: After projection into Q, K, V spaces, the dot product Q\u00b7K^T creates a matrix of raw compatibility scores. Division by sqrt(d_k) prevents numerically large dot products (which grow with dimension) from creating saturated, near-uniform or near-one-hot softmax outputs. Softmax row-normalizes the matrix so each row is a valid probability distribution. Multiplying by V gives the output: each row is a context vector weighted by attention.\n\nStep 3: Both the attention matrix computation and its storage are O(n^2). A document of 8,192 tokens requires 64M entries per head per layer \u2014 quickly exhausting GPU memory for many-layer models.\n\nStep 4: Long-range dependency modeling is most valuable in code generation, where a function call must correctly reference a definition from hundreds of lines earlier.\n\nFINAL ANSWER:\n1. Definition: Self-attention is a mechanism that produces, for each token in a sequence, a weighted aggregation of all tokens in the same sequence, with weights computed from learned query-key compatibility.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) Scores = QK^T/sqrt(d_k). (c) Softmax applied row-wise. (d) Output = softmax scores \u00d7 V.\n3. Limitation: Quadratic O(n^2) scaling in memory and compute with sequence length.\n4. Application: Code generation, requiring long-range variable and function reference resolution.",
+        "bleu1": 0.4442,
+        "rouge_l": 0.2601
+      },
+      {
+        "id": "cot_5",
+        "temperature": 0.7,
+        "text": "Step 1: The problem self-attention solves is efficient, parallel modeling of dependencies between any two positions, eliminating the sequential bottleneck of RNNs. 'Self' specifies that the attended sequence and the attending sequence are identical.\n\nStep 2: Input X is projected to Q=XW_Q, K=XW_K, V=XW_V. The dot product between query i and key j, q_i\u00b7k_j, measures their affinity \u2014 high values indicate position j is informative for position i. Scaling by 1/sqrt(d_k) keeps these values in a range where softmax has stable, non-zero gradients. Softmax produces attention weights w_ij. The output for position i is sum_j(w_ij \u00b7 v_j).\n\nStep 3: Computing the full attention matrix requires O(n^2) time and space. For large n, this is the primary bottleneck in transformer inference and training.\n\nStep 4: Long-range dependency modeling is most critical in question answering, where a question's key entity may be resolved by evidence scattered throughout a long passage.\n\nFINAL ANSWER:\n1. Definition: Self-attention enables each sequence position to attend to all other positions within the same sequence, producing context-aware representations by computing weighted sums of value vectors.\n2. Mechanism: (a) Q, K, V projections from input X. (b) Attention scores = QK^T/sqrt(d_k). (c) Softmax for normalization. (d) Output = attention weights \u00d7 V.\n3. Limitation: Quadratic time and memory complexity O(n^2) with respect to sequence length.\n4. Application: Open-domain question answering, requiring integration of evidence across long passages.",
+        "bleu1": 0.4204,
+        "rouge_l": 0.2393
+      },
+      {
+        "id": "cot_6",
+        "temperature": 0.7,
+        "text": "Thinking step 1: Self-attention removes the need for recurrence by allowing every token to directly communicate with every other token. 'Self' means all three projections originate from the same input sequence.\n\nThinking step 2: Q, K, V are computed from the same input X via separate weight matrices. The dot product q\u00b7k quantifies semantic compatibility. Without scaling, in high-dimensional spaces dot products can grow large, destabilizing the softmax. The 1/sqrt(d_k) factor corrects for this. Softmax yields row-normalized attention weights. The output is the expected value of V under the attention distribution.\n\nThinking step 3: The attention matrix is n\u00d7n, making both computation and memory O(n^2). This is the key bottleneck that efficient attention variants (Longformer, Performer, FlashAttention) aim to reduce.\n\nThinking step 4: Protein structure prediction benefits most from long-range dependency modeling, since residues far apart in sequence often interact directly in 3D space.\n\nFINAL ANSWER:\n1. Definition: Self-attention allows each position in a sequence to produce a context-aware representation by computing a content-based weighted sum over all positions in the same sequence.\n2. Mechanism: (a) Input X is projected to Q, K, V. (b) Attention matrix = softmax(QK^T/sqrt(d_k)). (c) Scaling by 1/sqrt(d_k) stabilizes softmax gradients. (d) Output = attention matrix \u00d7 V.\n3. Limitation: O(n^2) memory and computation with sequence length n.\n4. Application: Protein structure prediction, where distant residue interactions must be captured across long sequences.",
+        "bleu1": 0.4808,
+        "rouge_l": 0.2385
+      },
+      {
+        "id": "cot_7",
+        "temperature": 0.7,
+        "text": "Step 1 \u2014 Definition reasoning: Self-attention solves the problem of building position-independent, context-rich token representations. The 'self' qualifier means that queries, keys, and values are all derived from the input sequence itself, as opposed to cross-attention where queries come from a decoder and keys/values from an encoder.\n\nStep 2 \u2014 Mechanism reasoning: The three projections Q, K, V are computed by multiplying the input by three different matrices. Q represents a query for information; K represents the information a position advertises; V is the actual content to be retrieved. The dot product measures geometric alignment of Q and K in the projection space, i.e., how informative position j is for position i. Scaling by 1/sqrt(d_k) prevents large dot products when d_k is large. Softmax converts raw scores to normalized weights.\n\nStep 3 \u2014 Limitation reasoning: Storing the full n\u00d7n attention matrix is O(n^2) memory. Longer sequences are disproportionately expensive.\n\nStep 4 \u2014 Application reasoning: Legal document analysis requires resolving references across very long contracts \u2014 a prime use case for long-range attention.\n\nFINAL ANSWER:\n1. Definition: Self-attention computes each token's output as a weighted combination of all tokens in the same sequence, where weights are determined by pairwise content compatibility.\n2. Mechanism: (a) Project input to Q, K, V. (b) Compute QK^T/sqrt(d_k). (c) Apply softmax. (d) Output = softmax(QK^T/sqrt(d_k))V.\n3. Limitation: O(n^2) time and memory complexity with respect to sequence length.\n4. Application: Legal document analysis, where clause dependencies span thousands of tokens.",
+        "bleu1": 0.3842,
+        "rouge_l": 0.2511
+      },
+      {
+        "id": "cot_8",
+        "temperature": 0.7,
+        "text": "Reasoning 1: Self-attention is named 'self' because all three components \u2014 query, key, value \u2014 are computed from the same input. This enables intra-sequence dependency modeling, unlike cross-attention which operates across two different sequences.\n\nReasoning 2: Given input matrix X of shape (n, d_model), we compute Q=XW_Q, K=XW_K, V=XW_V. The attention score A_ij = q_i\u00b7k_j / sqrt(d_k) measures how much token i should attend to token j. sqrt(d_k) scaling prevents the dot products from growing with embedding dimension, which would cause softmax outputs to become very peaked and gradients to vanish. Softmax normalizes each row to a probability vector. Output O_i = sum_j A_ij v_j.\n\nReasoning 3: The full attention matrix is n\u00d7n, so both compute and memory are O(n^2). This quadratic scaling is the principal bottleneck for long-context applications.\n\nReasoning 4: The most compelling application is multi-document summarization, where information from many sources must be jointly attended.\n\nFINAL ANSWER:\n1. Definition: Self-attention is an operation mapping each position in a sequence to a context vector, computed as a weighted average of value representations across all positions, with weights from learned query-key similarity.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) Scale scores by 1/sqrt(d_k). (c) Softmax for normalization. (d) Output = weighted sum of V.\n3. Limitation: O(n^2) quadratic scaling in memory and compute with sequence length n.\n4. Application: Multi-document summarization requiring joint integration of information from large corpora.",
+        "bleu1": 0.4712,
+        "rouge_l": 0.2673
+      },
+      {
+        "id": "cot_9",
+        "temperature": 0.7,
+        "text": "Step 1: Self-attention is the transformer's replacement for recurrent processing. 'Self' means every projection \u2014 query, key, value \u2014 comes from the same input sequence, enabling each token to attend to any other token in a single forward pass.\n\nStep 2: The mechanics: project X into Q, K, V. Compute raw scores S = QK^T: entry S_ij = dot(q_i, k_j), measuring how much query i and key j align. Divide by sqrt(d_k): without this, when d_k is large, dot products are large in magnitude, which pushes softmax into regions where one weight dominates and gradients vanish. Apply softmax to get a probability matrix W. Output O = WV: each row of O is a context vector integrating all value vectors weighted by attention.\n\nStep 3: n^2 complexity. For a 32,000-token context, the attention matrix alone has over 1 billion entries per head. This is the core constraint.\n\nStep 4: Long-range dependency matters most in speech recognition, where each output phoneme may depend on acoustic frames far earlier in the utterance.\n\nFINAL ANSWER:\n1. Definition: Self-attention maps each input token to a context-sensitive output by computing a weighted sum over all token value representations within the same sequence.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) S=QK^T/sqrt(d_k). (c) W=softmax(S). (d) O=WV.\n3. Limitation: O(n^2) complexity in time and memory with sequence length n.\n4. Application: Automatic speech recognition, where long-range acoustic context informs phoneme disambiguation.",
+        "bleu1": 0.3319,
+        "rouge_l": 0.1953
+      },
+      {
+        "id": "cot_10",
+        "temperature": 0.7,
+        "text": "Reasoning 1: Self-attention solves the representation collapse problem of fixed-length context windows: every token can attend to every other token, regardless of position. 'Self' specifies that Q, K, V all derive from the same sequence.\n\nReasoning 2: Projecting X into Q, K, V gives three views of the input. Q asks 'what am I looking for?'; K answers 'what am I offering?'; V provides the actual retrieved content. The dot product q_i \u00b7 k_j captures the geometric similarity of what position i is looking for and what position j offers. Dividing by sqrt(d_k) is an empirical normalization that keeps scores in a range where softmax has informative gradients. Softmax turns scores into a probability vector; the output is the expected value of V under this distribution.\n\nReasoning 3: The O(n^2) bottleneck arises because the attention matrix has n^2 entries. Long genomic sequences (n ~ 10^5) make this prohibitively expensive.\n\nReasoning 4: Genome annotation, where distant regulatory elements interact with genes thousands of base pairs away.\n\nFINAL ANSWER:\n1. Definition: Self-attention allows each token to produce a context-rich output by attending to all tokens in the same sequence, using dynamically computed compatibility-based weights.\n2. Mechanism: (a) Project X to Q, K, V. (b) Compute scaled scores QK^T/sqrt(d_k). (c) Softmax over all positions. (d) Output = softmax(scores) \u00d7 V.\n3. Limitation: O(n^2) time and memory complexity restricts applicability to very long sequences.\n4. Application: Genomic sequence modeling, where long-range base-pair interactions need to be captured.",
+        "bleu1": 0.4114,
+        "rouge_l": 0.2203
+      }
+    ],
+    "cot_low_temp": [
+      {
+        "id": "cot_lt_1",
+        "temperature": 0.2,
+        "text": "Step 1: Self-attention allows each token to attend to all other tokens in the same sequence, solving the problem of building globally context-aware representations in parallel. The 'self' qualifier means Q, K, and V all originate from the same input.\n\nStep 2: Input X is projected to Q=XW_Q, K=XW_K, V=XW_V. Attention scores S=QK^T/sqrt(d_k) measure token-pair compatibility. Dividing by sqrt(d_k) prevents large dot products from saturating the softmax. Softmax normalizes scores into attention weights. Output = attention weights \u00d7 V.\n\nStep 3: The attention matrix has n^2 entries, giving O(n^2) time and memory complexity. This limits practical sequence lengths.\n\nStep 4: Neural machine translation is the canonical application, requiring flexible alignment between source and target tokens.\n\nFINAL ANSWER:\n1. Definition: Self-attention computes, for each token, a context vector by attending to all tokens in the same sequence, with weights reflecting learned query-key compatibility.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) Scores=QK^T/sqrt(d_k). (c) Softmax for normalization. (d) Output = weighted sum of V.\n3. Limitation: O(n^2) memory and compute complexity with sequence length n.\n4. Application: Neural machine translation, requiring flexible source-target token alignment.",
+        "bleu1": 0.3518,
+        "rouge_l": 0.2451
+      },
+      {
+        "id": "cot_lt_2",
+        "temperature": 0.2,
+        "text": "Step 1: Self-attention models intra-sequence dependencies. Each token can attend to every other token in the same sequence. 'Self' differentiates it from cross-attention, where Q comes from one sequence and K, V from another.\n\nStep 2: From input X, three projections produce Q, K, V. The dot product q_i \u00b7 k_j measures the compatibility of positions i and j. Dividing by sqrt(d_k) stabilizes the softmax by preventing large magnitude scores. Softmax normalizes scores row-wise. The output for each position is the weighted sum of all value vectors.\n\nStep 3: Storing the n\u00d7n attention matrix requires O(n^2) memory. This is the primary constraint on context window size in transformer models.\n\nStep 4: Large language models use self-attention to generate coherent long-form text by attending to all preceding tokens.\n\nFINAL ANSWER:\n1. Definition: Self-attention is a mechanism in which each token in a sequence attends to all other tokens, producing context-aware representations via weighted aggregation of value vectors.\n2. Mechanism: (a) Q, K, V produced by linear projections. (b) Scores = QK^T/sqrt(d_k). (c) Softmax normalization. (d) Output = attention weights \u00d7 V.\n3. Limitation: O(n^2) time and memory scaling with sequence length.\n4. Application: Autoregressive language modeling, where each token attends to all preceding context.",
+        "bleu1": 0.4119,
+        "rouge_l": 0.2795
+      },
+      {
+        "id": "cot_lt_3",
+        "temperature": 0.2,
+        "text": "Step 1: Self-attention solves the problem of representing each token in light of its full sequence context. 'Self' means the model attends within a single sequence rather than across two different sequences.\n\nStep 2: Q, K, and V are derived by multiplying the input by three learned weight matrices. Each query is compared to all keys via scaled dot products QK^T/sqrt(d_k). The scaling prevents gradient issues in the softmax. Softmax yields attention weights. The output is the weighted average of value vectors.\n\nStep 3: The O(n^2) complexity of building the attention matrix is the central scalability bottleneck for long sequences.\n\nStep 4: Document-level summarization requires integrating scattered information, making long-range attention essential.\n\nFINAL ANSWER:\n1. Definition: Self-attention allows every token in a sequence to produce a context-enriched representation by attending to all other tokens in the same sequence.\n2. Mechanism: (a) Linear projections produce Q, K, V. (b) Scaled dot product QK^T/sqrt(d_k). (c) Softmax normalization. (d) Output = weighted sum of V.\n3. Limitation: Quadratic O(n^2) memory and compute with sequence length.\n4. Application: Document summarization, requiring long-range information integration.",
+        "bleu1": 0.3611,
+        "rouge_l": 0.2589
+      },
+      {
+        "id": "cot_lt_4",
+        "temperature": 0.2,
+        "text": "Step 1: Self-attention addresses the need for globally context-aware representations without sequential computation. 'Self' indicates that Q, K, V all come from the same input sequence.\n\nStep 2: Input is projected into Q, K, V via learned matrices. The scaled dot product QK^T/sqrt(d_k) computes pairwise compatibility. Scaling by 1/sqrt(d_k) keeps the softmax in a numerically stable range. Softmax produces attention weights. Output is the weighted sum of value vectors.\n\nStep 3: Both time and memory complexity are O(n^2) in sequence length, limiting the maximum context window on typical hardware.\n\nStep 4: Question answering over long documents requires attending to evidence spread across many positions.\n\nFINAL ANSWER:\n1. Definition: Self-attention computes context vectors for each sequence position by attending to all other positions, weighting value representations by query-key compatibility.\n2. Mechanism: (a) Project X to Q, K, V. (b) Compute QK^T/sqrt(d_k). (c) Apply softmax. (d) Output = softmax \u00d7 V.\n3. Limitation: O(n^2) time and memory complexity restricts applicable sequence lengths.\n4. Application: Long-document question answering, where evidence integration over many tokens is required.",
+        "bleu1": 0.3353,
+        "rouge_l": 0.2388
+      },
+      {
+        "id": "cot_lt_5",
+        "temperature": 0.2,
+        "text": "Step 1: Self-attention enables each position to integrate information from all other positions in the same sequence in a single operation, replacing sequential recurrence. 'Self' means queries, keys, and values all come from the input sequence.\n\nStep 2: Three matrices W_Q, W_K, W_V project input X into Q, K, V. The attention score matrix S = QK^T / sqrt(d_k) is computed, where scaling prevents large values from collapsing the softmax into a near-one-hot distribution. Softmax yields the attention weight matrix. The output O = AV is a weighted sum of value vectors.\n\nStep 3: O(n^2) complexity is the fundamental limitation: the attention matrix has n^2 elements, making storage and computation scale quadratically with sequence length.\n\nStep 4: Code generation models require resolving long-range references between function calls and their definitions.\n\nFINAL ANSWER:\n1. Definition: Self-attention is a mechanism in which each token attends to all tokens in the same sequence, producing representations that integrate global context.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) S=QK^T/sqrt(d_k). (c) A=softmax(S). (d) O=AV.\n3. Limitation: O(n^2) memory and compute with sequence length n.\n4. Application: Code generation, requiring long-range reference resolution in source files.",
+        "bleu1": 0.3218,
+        "rouge_l": 0.2613
+      }
+    ],
+    "cot_high_temp": [
+      {
+        "id": "cot_ht_1",
+        "temperature": 0.9,
+        "text": "Thinking step 1: At its heart, self-attention is about giving every word in a sentence a chance to look at every other word and ask, 'how much should I be influenced by you?' The 'self' part means this conversation happens within one sequence \u2014 the model isn't reaching across to a separate source, it's interrogating its own context.\n\nThinking step 2: Concretely, you take your input and create three parallel views of it: Q (what am I looking for?), K (what do I offer?), V (what's my actual content?). You score each pair (i,j) by q_i\u00b7k_j \u2014 essentially a dot product that measures geometric alignment. Because dot products can blow up in high dimensions, you divide by sqrt(d_k) to keep things in a range where softmax can usefully differentiate between scores. Softmax turns scores into a tidy probability vector. Finally, you sum the value vectors weighted by these probabilities.\n\nThinking step 3: The pain point is that comparing every token to every other token means n^2 comparisons. At n=4096, that's 16 million comparisons per head per layer \u2014 and you're often running 32 heads across 96 layers.\n\nThinking step 4: Anywhere meaning is non-local \u2014 poetry, code, scientific literature \u2014 but translation is the textbook example.\n\nFINAL ANSWER:\n1. Definition: Self-attention computes a context-sensitive representation for each token by aggregating information from all tokens in the same sequence, using dynamically computed compatibility weights.\n2. Mechanism: (a) Project input to Q, K, V via separate weight matrices. (b) Compute scaled scores QK^T/sqrt(d_k). (c) Apply softmax for normalization. (d) Output = weighted sum of V.\n3. Limitation: O(n^2) compute and memory complexity with sequence length n.\n4. Application: Neural machine translation, requiring flexible source-to-target attention alignment.",
+        "bleu1": 0.423,
+        "rouge_l": 0.2383
+      },
+      {
+        "id": "cot_ht_2",
+        "temperature": 0.9,
+        "text": "Step 1 exploration: Think of self-attention as a sophisticated reference-resolution engine. Every token broadcasts a query ('I need information about X'), every token broadcasts a key ('I contain information about Y'), and the attention mechanism matches queries to keys. 'Self' means source and target are the same sequence \u2014 the sentence talks to itself.\n\nStep 2 exploration: Mechanically: X \u2192 Q=XW_Q, K=XW_K, V=XW_V. Scores are q_i\u00b7k_j. Why sqrt(d_k)? In d_k dimensions, the expected dot product magnitude grows as sqrt(d_k), so we divide by it to keep scores on a standard scale. Softmax makes scores sum to 1 and suppresses noise tokens. The weighted sum of V is a kind of soft dictionary lookup.\n\nStep 3 exploration: The n^2 scaling is a genuine structural constraint. Each of those attention matrices lives in GPU memory, and modern models have dozens of heads \u00d7 hundreds of layers \u2014 the quadratic growth adds up ferociously.\n\nStep 4 exploration: Coreference resolution is perhaps the purest application: 'The scientist won the prize because she made a breakthrough' \u2014 'she' attends back to 'scientist' across the entire sentence.\n\nFINAL ANSWER:\n1. Definition: Self-attention allows each token to build a context-aware representation by attending to every other token in the same sequence, with content-dependent weights.\n2. Mechanism: (a) Project to Q, K, V. (b) Scores = QK^T/sqrt(d_k). (c) Softmax. (d) Output = weighted V sum.\n3. Limitation: O(n^2) time and memory scaling limits usable context window size.\n4. Application: Coreference resolution in NLP, where pronouns must be linked to their antecedents across long spans.",
+        "bleu1": 0.3744,
+        "rouge_l": 0.2222
+      },
+      {
+        "id": "cot_ht_3",
+        "temperature": 0.9,
+        "text": "Step 1: Self-attention answers the question: for each word, which other words in the sentence should shape its meaning? 'Self' is the key qualifier because everything \u2014 the questions (Q), the labels (K), the content (V) \u2014 all comes from the same sequence. There's no second input, just the sequence interrogating itself.\n\nStep 2: The raw computation is: Q=XW_Q, K=XW_K, V=XW_V. Then score(i,j) = q_i\u00b7k_j/sqrt(d_k). The sqrt(d_k) normalization is often under-explained: in high dimensions, all vectors become near-orthogonal, and their dot products tend toward zero \u2014 but simultaneously, with random initialization, the variance of each dot product grows as d_k, so we normalize to variance ~1. Softmax then selects which keys 'win' the attention race. Finally, the value vectors are summed with these softmax-derived weights.\n\nStep 3: n^2 is the core problem. Not just FLOPs, but actual memory: storing the attention matrix for n=8192 requires ~268MB of float32 memory per head. Across 32 heads and 48 layers, that's 400GB \u2014 clearly impossible naively.\n\nStep 4: Genomic sequence annotation, where promoter regions thousands of base pairs from a gene's transcription start site modulate gene expression.\n\nFINAL ANSWER:\n1. Definition: Self-attention is an operation in which each token in a sequence attends to all other tokens in the same sequence, producing representations enriched with global context.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) Scaled scores QK^T/sqrt(d_k). (c) Softmax for normalization. (d) Output = weighted sum of V vectors.\n3. Limitation: O(n^2) memory and FLOPs, making full attention impractical for very long sequences.\n4. Application: Genomic sequence annotation, where distant regulatory elements influence gene expression.",
+        "bleu1": 0.4089,
+        "rouge_l": 0.283
+      },
+      {
+        "id": "cot_ht_4",
+        "temperature": 0.9,
+        "text": "Exploratory reasoning step 1: The 'self' in self-attention is a subtle but important qualifier. It means the model is attending within a single sequence \u2014 not using one sequence to guide the processing of another. Every token is simultaneously a query (what do I want?), a key (what do I offer?), and a value (what's my payload?).\n\nExploratory reasoning step 2: Mathematically, Q=XW_Q gives us the queries, K=XW_K the keys, V=XW_V the values. The raw similarity between query i and key j is q_i \u00b7 k_j \u2014 a dot product. For high-dimensional spaces (say d_k=512), this dot product can easily reach values like \u00b150, making the softmax nearly deterministic (one weight \u2192 1, rest \u2192 0), collapsing gradient information. Dividing by sqrt(d_k) \u2248 22.6 brings scores back to a range where softmax has meaningful gradients. After softmax, you have attention weights; the output is the weighted mean of V.\n\nExploratory reasoning step 3: At n tokens, the attention map is n\u00d7n. Storing float32 values for n=4096 requires 64MB per head. Scale to 128 heads across 32 layers in a large model: 256GB. The arithmetic speaks for itself \u2014 quadratic scaling is a genuine engineering crisis at scale.\n\nExploratory reasoning step 4: Multi-hop reasoning in knowledge graphs is where the long-range superpowers of self-attention shine most: you need to chain ('Paris' \u2192 'France' \u2192 'Europe') through multiple reasoning steps.\n\nFINAL ANSWER:\n1. Definition: Self-attention enables each token in a sequence to integrate context from all other tokens in the same sequence, producing representations shaped by global dependencies.\n2. Mechanism: (a) Project input to Q, K, V. (b) Scores = QK^T/sqrt(d_k) with scaling for softmax stability. (c) Softmax to normalize. (d) Output = weighted sum of V.\n3. Limitation: O(n^2) compute and memory complexity with sequence length n.\n4. Application: Multi-hop reasoning tasks, where answers require chaining information across multiple positions.",
+        "bleu1": 0.423,
+        "rouge_l": 0.2547
+      },
+      {
+        "id": "cot_ht_5",
+        "temperature": 0.9,
+        "text": "Step 1 intuition: Self-attention can be thought of as a soft dictionary lookup \u2014 given a query, you don't retrieve one fixed entry but a weighted blend of all entries proportional to how well each key matches the query. 'Self' indicates the dictionary (keys and values) and the query all come from the same source sequence.\n\nStep 2 mechanics: Starting from input X of shape (n, d_model): Q=XW_Q, K=XW_K, V=XW_V. The unnormalized importance of position j for position i is q_i \u00b7 k_j. We divide by sqrt(d_k) \u2014 the key dimension \u2014 because random unit vectors in d_k-dimensional space have expected dot product zero but variance d_k, so sqrt(d_k) is the natural normalization to bring variance back to 1. Softmax converts the resulting vector into attention probabilities. The output O_i = sum_j softmax(q_i\u00b7k_j/sqrt(d_k)) * v_j is the retrieved information.\n\nStep 3: The bottleneck is glaring: to compute QK^T you need O(n^2*d_k) operations and O(n^2) memory to store the result. At n=100,000 (e.g., a full genomic read), you'd need 10 billion attention entries per head. This is why efficient attention variants like Linformer, BigBird, and FlashAttention were developed.\n\nStep 4: Legal contract review is an excellent application \u2014 clauses and defined terms interact across thousands of words, and a model must track commitments made early in a document when evaluating later conditions.\n\nFINAL ANSWER:\n1. Definition: Self-attention is a mechanism enabling each token to attend to all tokens in the same sequence, computing context-aware representations as weighted sums of value vectors, with weights derived from query-key compatibility.\n2. Mechanism: (a) Q=XW_Q, K=XW_K, V=XW_V. (b) Scores=QK^T/sqrt(d_k). (c) Softmax normalization. (d) Output = softmax(scores) \u00d7 V.\n3. Limitation: O(n^2) compute and memory with sequence length n, limiting practical context window sizes.\n4. Application: Legal contract analysis, requiring tracking of term definitions and obligations across very long documents.",
+        "bleu1": 0.4777,
+        "rouge_l": 0.2241
+      }
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "task_description": {
+    "domain": "AI/ML Technical Explanation",
+    "task": "Multi-step technical summarization and reasoning",
+    "instruction": "Given a complex AI/ML concept, produce a concise yet complete technical summary that: (1) defines the concept precisely, (2) explains the core mechanism step-by-step, (3) states one key limitation, and (4) gives one real-world application.",
+    "evaluation_concept": "The Transformer self-attention mechanism"
+  },
+
+  "zero_shot": {
+    "id": "zero_shot",
+    "label": "Zero-Shot",
+    "description": "Direct instruction with no examples. The model must rely entirely on pre-trained knowledge and the clarity of the instruction alone.",
+    "system": "You are a precise technical writer specializing in AI and machine learning. Your explanations are accurate, well-structured, and accessible to readers with a graduate-level understanding of the field.",
+    "user": "Explain the Transformer self-attention mechanism. Your response must cover exactly four points in order:\n1. A precise definition of self-attention.\n2. A step-by-step description of how queries, keys, and values are computed and combined.\n3. One key limitation of standard self-attention.\n4. One concrete real-world application where self-attention is critical.\n\nKeep the total response under 200 words."
+  },
+
+  "few_shot": {
+    "id": "few_shot",
+    "label": "Few-Shot",
+    "description": "Two worked examples are provided before the target question, establishing the expected format, depth, and four-point structure.",
+    "system": "You are a precise technical writer specializing in AI and machine learning. Your explanations are accurate, well-structured, and accessible to readers with a graduate-level understanding of the field.",
+    "user": "Below are two examples of the format required. Study them, then answer the question at the end in exactly the same structure.\n\n---\nEXAMPLE 1 — Concept: Batch Normalization\n\n1. Definition: Batch Normalization normalizes the activations of a layer across the current mini-batch, re-centering and re-scaling them to stabilize and accelerate training.\n2. Mechanism: (a) Compute the mean and variance of activations over the batch. (b) Subtract the mean and divide by the standard deviation plus a small epsilon. (c) Apply learned scale (gamma) and shift (beta) parameters to restore representational capacity.\n3. Limitation: Performance degrades significantly with very small batch sizes, making it unsuitable for tasks that require per-sample normalization, such as online learning or certain sequence models.\n4. Application: Batch Normalization is widely used in convolutional neural networks for image classification, where it allows higher learning rates and reduces sensitivity to weight initialization.\n\n---\nEXAMPLE 2 — Concept: Dropout Regularization\n\n1. Definition: Dropout is a regularization technique that randomly sets a fraction of neuron activations to zero during each training forward pass, preventing co-adaptation of features.\n2. Mechanism: (a) For each training step, sample a binary mask from a Bernoulli distribution with probability p. (b) Multiply activations element-wise by the mask. (c) Scale remaining activations by 1/(1-p) to maintain expected output magnitude. (d) At inference, use all neurons without masking.\n3. Limitation: Dropout increases training time because convergence requires more epochs to compensate for the stochastic noise introduced in each pass.\n4. Application: Dropout is essential in large language model fine-tuning pipelines to reduce overfitting on small domain-specific datasets.\n\n---\nNOW ANSWER — Concept: The Transformer Self-Attention Mechanism\n\nFollow exactly the same four-point structure. Keep the total response under 200 words."
+  },
+
+  "chain_of_thought": {
+    "id": "chain_of_thought",
+    "label": "Chain-of-Thought",
+    "description": "Explicit step-by-step reasoning is elicited before the final answer. The model first reasons aloud, then produces a structured summary derived from that reasoning.",
+    "system": "You are a precise technical writer specializing in AI and machine learning. Your explanations are accurate, well-structured, and accessible to readers with a graduate-level understanding of the field.",
+    "user": "Your task is to explain the Transformer self-attention mechanism in a structured four-point summary. Before writing the final answer, reason through each component carefully.\n\nStep 1 — Think about the definition: What problem does self-attention solve? Why is 'self' the key qualifier?\nStep 2 — Think about the mechanism: Walk through the Q, K, V computation from first principles. What does the dot product measure? Why scale by sqrt(d_k)? What does softmax do to the scores?\nStep 3 — Think about limitations: What is the computational complexity with respect to sequence length? What does this imply for long documents?\nStep 4 — Think about applications: Where is the ability to model arbitrary long-range dependencies most valuable?\n\nAfter your reasoning, output a clearly labeled FINAL ANSWER with exactly four numbered points:\n1. Definition\n2. Mechanism (step-by-step)\n3. Limitation\n4. Application\n\nKeep the FINAL ANSWER section under 200 words."
+  },
+
+  "temperature_variants": {
+    "low_temperature": {
+      "value": 0.2,
+      "rationale": "Low temperature sharpens the probability distribution over tokens, making the model select the most probable next token more consistently. Expected to produce more deterministic, factually stable, and reproducible outputs at the cost of reduced diversity."
+    },
+    "high_temperature": {
+      "value": 0.9,
+      "rationale": "High temperature flattens the distribution, increasing the probability of lower-ranked tokens being selected. Expected to produce more varied, creative, and sometimes surprising phrasing, at the cost of occasional factual drift or structural inconsistency."
+    },
+    "base_prompt_used": "chain_of_thought"
+  },
+
+  "reference_answers": [
+    {
+      "id": "ref_1",
+      "text": "Self-attention is a mechanism that allows each token in a sequence to compute a weighted representation of all other tokens, enabling the model to capture contextual dependencies regardless of distance. Queries, keys, and values are derived by multiplying the input embeddings by three learned weight matrices. Each query is compared against all keys via a scaled dot product (divided by the square root of the key dimension to prevent vanishing gradients in the softmax), producing attention scores that are normalized into weights via softmax. These weights produce a weighted sum of the value vectors, yielding a context-aware output for each position. The core limitation of standard self-attention is its quadratic time and memory complexity with respect to sequence length, making it computationally expensive for very long documents. A critical real-world application is machine translation, where the decoder must attend to relevant source words regardless of their position."
+    },
+    {
+      "id": "ref_2",
+      "text": "Self-attention enables a model to relate every token in an input sequence to every other token in a single operation, capturing both short- and long-range dependencies simultaneously. Three projection matrices transform input vectors into queries, keys, and values. The dot product of each query with all keys measures token-pair compatibility; dividing by the square root of the head dimension stabilizes gradients before applying softmax to obtain a probability distribution of attention weights. The weighted sum of values produces a context-enriched representation for each token. A major limitation is that the attention matrix scales quadratically with sequence length, creating memory bottlenecks for sequences of thousands of tokens. Self-attention is foundational in large language models such as GPT-4, where modeling long-range context is essential for coherent multi-paragraph generation."
+    },
+    {
+      "id": "ref_3",
+      "text": "Self-attention is a sequence modeling operation in which each position attends to all positions, including itself, to produce context-sensitive representations. Input embeddings are linearly projected into query, key, and value spaces using learned matrices W_Q, W_K, and W_V. Attention weights are computed as softmax(Q K^T / sqrt(d_k)), where d_k is the key dimensionality; this scaling prevents extremely small gradients when dot products grow large. The output is a weighted sum of value vectors, one per query position. The most significant limitation is O(n^2) memory and compute complexity, which becomes prohibitive for sequences exceeding a few thousand tokens. Self-attention is indispensable in document summarization systems, where the model must integrate information scattered across an entire source document to produce a coherent abstract."
+    },
+    {
+      "id": "ref_4",
+      "text": "Self-attention computes, for each token in a sequence, a representation that is a learned weighted combination of all tokens in that sequence, allowing arbitrary dependency modeling without recurrence. Queries, keys, and values are produced by multiplying input embeddings by distinct learned parameter matrices. Compatibility scores between queries and keys are computed via dot product, scaled by the inverse square root of the key dimension to control gradient magnitudes, then converted to attention weights using softmax. Each position's output is the weighted average of value vectors. Standard self-attention has quadratic complexity in both computation and memory with respect to sequence length, making it impractical for inputs beyond a few thousand tokens without approximation. It is widely applied in question-answering systems, where long-range coreference resolution is necessary to connect pronouns and entities separated by many sentences."
+    },
+    {
+      "id": "ref_5",
+      "text": "Self-attention is the mechanism by which every token in an input sequence directly attends to every other token, replacing positional recurrence with a globally parallel operation. The input matrix is multiplied by weight matrices to produce query, key, and value matrices. The attention score matrix is obtained by computing the dot product of queries and keys, then scaling by one over the square root of the key dimension before applying softmax row-wise. This yields a stochastic matrix of attention weights that governs the weighted sum of value vectors, producing the output representation. The fundamental limitation of this design is quadratic scaling: both time complexity and memory footprint grow as O(n^2) in the sequence length n, constraining practical context window sizes. This mechanism is the backbone of modern code generation models, where accurately resolving references to variables and functions defined hundreds of lines earlier is essential."
+    }
+  ]
+}

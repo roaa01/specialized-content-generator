@@ -1,0 +1,103 @@
+Transformers are a type of deep learning model introduced in the paper Attention Is All You Need by Vaswani et al. in 2017. They rely entirely on self-attention mechanisms to compute representations of sequences without using recurrent or convolutional layers. The core insight is that attention allows the model to weigh the importance of different tokens relative to each other regardless of their distance in the sequence.
+
+The self-attention mechanism operates by computing queries, keys, and values from the input embeddings. Each query is compared against all keys using a dot product, scaled by the square root of the key dimension, and passed through a softmax to produce attention weights. These weights are then used to compute a weighted sum of the values. This process allows every token to attend to every other token in a single operation.
+
+Multi-head attention runs several attention computations in parallel, each with different learned projection matrices. The outputs from all heads are concatenated and projected back to the model dimension. This allows the model to simultaneously attend to information from different representation subspaces and at different positions, capturing richer patterns in the data.
+
+Positional encodings are added to token embeddings to provide the model with information about the order of tokens in the sequence. The original transformer uses fixed sinusoidal encodings, while more recent models like GPT and BERT use learned positional embeddings. Without positional encodings, the self-attention mechanism is permutation-invariant and cannot distinguish between different orderings of the same tokens.
+
+The feed-forward network in each transformer layer consists of two linear transformations with a nonlinear activation function between them. The inner dimension is typically four times the model dimension. This component processes each token independently and allows the model to apply nonlinear transformations after the attention has aggregated contextual information.
+
+Layer normalization is applied either before or after the main sub-layers in each transformer block. Pre-layer normalization, where the norm is applied before the sub-layer, has become more common in large language models as it tends to be more stable during training. Residual connections around each sub-layer allow gradients to flow directly through the network, enabling the training of very deep models.
+
+BERT, or Bidirectional Encoder Representations from Transformers, is a pre-trained transformer model designed for understanding tasks. It is trained using masked language modeling, where random tokens are replaced with a special mask token and the model must predict the original token. BERT processes the entire sequence bidirectionally, meaning each token can attend to all other tokens in both directions simultaneously.
+
+GPT, or Generative Pre-trained Transformer, uses a decoder-only architecture with causal self-attention. In causal attention, each token can only attend to previous tokens and itself, making the model appropriate for autoregressive text generation. GPT is trained by predicting the next token in a sequence given all preceding tokens, a simple and scalable objective.
+
+Transfer learning in NLP involves pre-training a large model on a massive corpus of text and then fine-tuning it on a smaller, task-specific dataset. This approach has dramatically reduced the amount of labeled data needed for many NLP tasks. The pre-trained model learns general language representations that can be adapted to specific tasks with relatively few gradient updates.
+
+Fine-tuning involves updating the weights of a pre-trained model on a target dataset. For language models, this typically means continuing to train the model with a language modeling objective on domain-specific text. The learning rate during fine-tuning is usually much smaller than during pre-training to avoid catastrophic forgetting of the general knowledge encoded in the pre-trained weights.
+
+Tokenization is the process of converting raw text into sequences of tokens that can be processed by a language model. Subword tokenization methods like Byte-Pair Encoding and WordPiece strike a balance between character-level and word-level tokenization. They can represent any text using a fixed vocabulary while handling rare and unseen words by decomposing them into subword units.
+
+The encoder-decoder architecture in the original transformer consists of a stack of encoder layers followed by a stack of decoder layers. The encoder processes the input sequence and produces contextual representations. The decoder generates the output sequence token by token, attending to both previous output tokens and the encoder representations through cross-attention layers.
+
+Cross-attention is similar to self-attention but the queries come from the decoder while the keys and values come from the encoder output. This mechanism allows the decoder to focus on relevant parts of the input when generating each output token. Cross-attention is essential for tasks like machine translation and summarization where the output depends on the full input sequence.
+
+Scaling laws for language models describe how model performance improves predictably with increases in model size, dataset size, and compute budget. Research from OpenAI and other organizations has shown that larger models consistently outperform smaller ones given sufficient data and compute. These empirical observations have driven the trend toward increasingly large models.
+
+The softmax function converts a vector of raw scores into a probability distribution by exponentiating each score and normalizing by the sum. In attention mechanisms, the softmax ensures that attention weights are non-negative and sum to one across all positions being attended to. The temperature of the softmax can be adjusted to control how peaked or uniform the attention distribution is.
+
+Dropout is a regularization technique that randomly sets activations to zero during training with a given probability. In transformers, dropout is typically applied after the attention weights and after each sub-layer. This prevents co-adaptation of neurons and forces the model to learn more robust representations. Dropout is disabled during inference.
+
+Gradient clipping limits the magnitude of gradients during backpropagation to prevent exploding gradients. Large gradient magnitudes can cause unstable training, especially in deep networks. By clipping gradients to a maximum norm, training becomes more stable. This is particularly important when fine-tuning large pre-trained models on small datasets.
+
+The Adam optimizer combines the benefits of AdaGrad and RMSProp by maintaining both first and second moment estimates of gradients. It adapts the learning rate for each parameter individually based on the history of gradients. Adam is the standard optimizer for training transformer models due to its robustness to hyperparameter choices and fast convergence.
+
+Learning rate scheduling involves changing the learning rate over the course of training. The transformer paper introduced a warmup schedule where the learning rate increases linearly for the first several thousand steps and then decays proportionally to the inverse square root of the step number. Warmup helps stabilize early training when the model parameters are far from their optimal values.
+
+Batch size affects both training speed and model quality. Larger batches provide more accurate gradient estimates and allow for more parallelism on hardware accelerators, but may require adjusting the learning rate proportionally. Gradient accumulation allows effective batch sizes larger than what fits in memory by accumulating gradients over multiple forward passes before performing an update.
+
+The context window of a language model is the maximum number of tokens it can process at once. Standard transformer models have quadratic memory and compute complexity with respect to sequence length due to the attention matrix. Research into efficient attention mechanisms aims to extend context windows while keeping computation tractable for very long sequences.
+
+Text generation with language models can use various decoding strategies. Greedy decoding always selects the highest probability token at each step but tends to produce repetitive and suboptimal text. Beam search maintains multiple candidate sequences and can find higher probability completions. Sampling-based methods like top-k and nucleus sampling introduce randomness to produce more diverse and creative outputs.
+
+Temperature scaling in text generation controls how peaked the predicted probability distribution is over the vocabulary. A temperature of one leaves the distribution unchanged. Lower temperatures make the distribution more peaked, producing more deterministic and conservative text. Higher temperatures flatten the distribution, introducing more randomness and creativity.
+
+Perplexity is a common metric for evaluating language models that measures how well the model predicts a held-out test set. It is defined as the exponentiated average negative log-likelihood of the test tokens. Lower perplexity indicates better predictions. However, perplexity alone does not capture all aspects of generation quality such as coherence, fluency, and factual accuracy.
+
+Zero-shot learning refers to the ability of a model to perform tasks it has never explicitly been trained on by leveraging its general language understanding. Large language models can often answer questions, translate between languages, and perform reasoning tasks without any task-specific training examples. This emergent capability arises from pre-training on diverse large-scale text data.
+
+Few-shot learning involves providing a model with a small number of examples of a task within the input context, a technique also called in-context learning. The model learns from these examples without any gradient updates. GPT-3 demonstrated impressive few-shot learning capabilities, suggesting that large pre-trained models encode rich task-relevant knowledge that can be activated through prompting.
+
+Instruction tuning is a fine-tuning approach where models are trained on datasets of natural language instructions paired with desired outputs. This improves the model ability to follow user instructions and generalize to new tasks described in natural language. Models like InstructGPT and the FLAN series demonstrated that instruction tuning significantly improves the practical usability of language models.
+
+Reinforcement learning from human feedback is a technique for aligning language models with human preferences. Human evaluators compare model outputs and assign preference scores, which are used to train a reward model. The language model is then optimized to maximize the reward using reinforcement learning algorithms like PPO. This approach has been central to developing helpful and safe AI assistants.
+
+Tokenizer vocabulary size affects the efficiency and expressiveness of language models. Larger vocabularies reduce the number of tokens needed to represent text, which helps with longer context utilization. However, larger vocabularies also increase the size of the embedding matrix and the output projection layer. Typical modern language models use vocabularies of 32,000 to 100,000 tokens.
+
+Word embeddings map discrete tokens to continuous vectors in a high-dimensional space. In pre-trained language models, embeddings capture semantic and syntactic relationships between words. Similar words tend to have similar embedding vectors, and arithmetic relationships like king minus man plus woman equals queen can be observed in the embedding space.
+
+Transformer architectures have been applied beyond natural language processing to domains including computer vision, audio processing, and reinforcement learning. Vision transformers treat image patches as tokens and apply standard transformer attention over them. This unified architecture allows knowledge transfer between domains and simplifies the design of multi-modal models.
+
+Efficient transformer variants have been developed to address the quadratic complexity of standard attention. Linear attention approximates the softmax attention with a kernel function that allows the computation to be reformulated as a linear operation. Sparse attention patterns restrict each token to attend to only a subset of positions, reducing computation while preserving most of the modeling capacity.
+
+The residual stream in transformer models is the sequence of hidden states that flows through the entire network from input to output. Each layer adds its contribution to the residual stream through the residual connections. This architectural motif allows early layers to set up representations that later layers can directly access without modification, and facilitates gradient flow during training.
+
+Model parallelism distributes a large model across multiple devices by splitting different layers or components across different processors. Tensor parallelism further splits individual matrices across devices. These techniques are necessary for training and serving models with hundreds of billions of parameters that exceed the memory capacity of a single accelerator.
+
+Mixed precision training uses lower-precision floating point formats like float16 or bfloat16 for forward and backward passes while maintaining a master copy of weights in float32. This reduces memory usage and increases throughput on modern hardware that has specialized support for lower-precision arithmetic. Gradient scaling is used to prevent underflow of small gradient values in lower precision.
+
+Knowledge distillation transfers knowledge from a large teacher model to a smaller student model. The student is trained to match the soft probability distributions produced by the teacher rather than just the hard labels. This allows the student to learn from the full probability mass that the teacher assigns to incorrect classes, which encodes richer information about the relationships between classes.
+
+Catastrophic forgetting occurs when a neural network loses performance on previously learned tasks after being fine-tuned on new data. This is a key challenge in continual and lifelong learning settings. Techniques like elastic weight consolidation penalize changes to weights that are important for previous tasks, allowing models to learn new tasks without forgetting old ones.
+
+Quantization reduces the numerical precision of model weights and activations, typically from 32-bit floating point to 8-bit or 4-bit integers. This drastically reduces model size and memory bandwidth requirements and can significantly speed up inference. Post-training quantization can be applied to pre-trained models without retraining, though quantization-aware training typically achieves better accuracy.
+
+Prompt engineering involves designing input text to elicit desired behaviors from language models without changing model weights. Effective prompts provide clear instructions, relevant context, and examples of the desired output format. Chain-of-thought prompting encourages models to produce intermediate reasoning steps, which improves performance on complex reasoning tasks.
+
+Retrieval-augmented generation enhances language models by allowing them to access external knowledge sources at inference time. A retrieval component finds relevant documents based on the input query, and these documents are provided as context to the generation model. This approach allows models to produce factual and up-to-date responses without storing all knowledge in model parameters.
+
+Neural scaling laws describe power-law relationships between model performance and resources such as compute, data, and parameters. These laws suggest that investing more resources in any of these dimensions leads to predictable improvements in performance. Understanding these relationships helps researchers and practitioners make informed decisions about how to allocate computational budgets.
+
+Sparse mixture of experts models replace the dense feed-forward layers in transformers with a collection of expert networks and a learned routing mechanism. Only a small number of experts are activated for each token, keeping computation roughly constant while increasing the total number of parameters. This allows for more efficient scaling compared to dense models.
+
+Constitutional AI is an approach to training AI systems to be helpful, harmless, and honest by providing a set of principles that guide model behavior. The model is trained to evaluate and revise its own outputs against these principles through a self-critique process. This reduces reliance on human feedback for every possible harmful output while maintaining alignment with human values.
+
+Causal language modeling is the pre-training objective used by autoregressive models like GPT. The model is trained to predict the next token given the preceding tokens in a sequence. Because this objective can be applied to any text without labeling, it allows pre-training on arbitrarily large unlabeled text corpora. The resulting models learn rich representations of language that transfer well to downstream tasks.
+
+The attention mechanism in transformer models computes a weighted combination of value vectors, where the weights are determined by the compatibility between query and key vectors. This allows each position in the sequence to gather information from any other position, enabling long-range dependency modeling without the vanishing gradient problems that affect recurrent networks.
+
+Layer stacking in transformer models allows each successive layer to build increasingly abstract representations of the input. Early layers tend to capture local syntactic patterns while deeper layers encode more semantic and task-relevant information. This hierarchical representation learning is a key reason why pre-trained transformers transfer so effectively across diverse downstream tasks.
+
+Beam search decoding maintains a beam of the top-k most probable partial sequences at each generation step. At each step, each hypothesis in the beam is expanded by one token and only the top-k resulting sequences are retained. This allows beam search to explore a much larger space of possible completions than greedy decoding while remaining computationally tractable.
+
+The key-value cache in transformer inference stores the computed key and value tensors for all previous tokens so they do not need to be recomputed at each generation step. This optimization reduces the computational cost of autoregressive generation from quadratic to linear in the number of generated tokens. The KV cache grows linearly with sequence length and can become a memory bottleneck for long contexts.
+
+Data preprocessing for language model fine-tuning involves cleaning and formatting text, tokenizing it with the model tokenizer, and organizing it into fixed-length chunks. Overlapping windows can be used to avoid discarding useful context at chunk boundaries. The dataset should be shuffled before training to prevent the model from learning spurious orderings of the data.
+
+Weight initialization plays an important role in transformer training stability. Modern large language models use careful initialization schemes that scale down the weights of residual projections to prevent the residual stream from growing too large in the early layers. Proper initialization can reduce the need for learning rate warmup and improve convergence speed.
+
+The transformer architecture is highly modular and its components can be mixed and matched for different applications. Encoder-only models like BERT are well suited for understanding and classification tasks. Decoder-only models like GPT are well suited for generation. Encoder-decoder models like T5 and BART are well suited for conditional generation tasks like translation and summarization.
+
+Attention patterns in trained transformers have been analyzed extensively using mechanistic interpretability techniques. Different attention heads specialize in different syntactic and semantic relationships. Some heads reliably attend to syntactic dependencies, others track coreference chains, and still others implement simple positional patterns. This specialization emerges without explicit supervision during pre-training.
